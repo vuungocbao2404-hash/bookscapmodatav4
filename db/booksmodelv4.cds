@@ -19,3 +19,12 @@ entity Books {
     gender  : allgenders;
     ageGroup : booksagegroup;
 }
+
+entity GenderVH {
+    key code : String(1);
+    text : String;
+}
+entity AgeGroupVH {
+    key code : String(1);
+    text : String;
+}
