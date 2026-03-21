@@ -12,12 +12,22 @@ type booksagegroup : String enum {
 
 entity Books {
     key ID : UUID;
-    title   : String;
-    author  : String;
+    title   : String(100);
+    author  : String(100);
     price   : Decimal(10,2);
     publishedDate : DateTime;
     gender  : allgenders;
     ageGroup : booksagegroup;
+
+    chapters : Composition of many Chapters on chapters.books = $self;
+}
+
+entity Chapters {
+    key ID : UUID;
+    title : String;
+    pages : Integer;
+
+    books : Association to Books;
 }
 
 entity GenderVH {

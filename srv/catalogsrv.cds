@@ -3,6 +3,7 @@ using { bookscapmv4.db as b } from '../db/booksmodelv4';
 service BooksLibSrv @(path: '/odata/v4/bookssrv') {
     @odata.draft.enabled
     entity BooksSet as projection on b.Books;
+    entity ChaptersSet as projection on b.Chapters;
     entity GenderVH as projection on b.GenderVH;
     entity AgeGroupVH as projection on b.AgeGroupVH;
 }
@@ -68,3 +69,39 @@ annotate BooksLibSrv.BooksSet with @(
         },
     }
 );
+
+annotate BooksLibSrv.BooksSet with {
+    gender @(
+        Common.ValueList : {
+            CollectionPath : 'GenderVH',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : gender,
+                    ValueListProperty : 'code'},     
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'text'
+                }
+            ]
+        }
+    );
+
+    ageGroup @(
+        Common.ValueList : {
+            CollectionPath : 'AgeGroupVH',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : ageGroup,
+                    ValueListProperty : 'code'},
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'text'
+                }
+            ]
+        }
+    )
+
+};
+
